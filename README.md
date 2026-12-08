@@ -8,6 +8,31 @@
 
 **Language note:** code comments and log messages are in Portuguese, and many comments cite entries of the project's internal decision record ("D1xx", "item N"). They are kept as written, so that the code matches the record it was run under.
 
+## Update (December 2026): the calcium-burst criterion is conservative
+
+The preprint reports that the measurement requirement hinges on one feature:
+the latency of the first somatic spike evoked by a strong distal EPSP-shaped
+current alone (1.5 nA at 620 µm from the soma, with no somatic pulse;
+"CaBurst" in the code), held to a 1 ms tolerance.
+
+A follow-up analysis measured this protocol in accepted parameter sets of the
+Hay et al. (2011) model distributed in ModelDB (entry 139653), starting from
+rest after equilibration. In a sample of 204 accepted sets for cell 1, the
+response has 0, 1, 2 or 3 spikes (in 4, 75, 94 and 31 sets), and the latency
+of its first spike spans about 24 ms. In a sample of 200 sets for cell 2, it
+has 1 to 3 spikes. The protocol was not among the model's fitting targets.
+
+The 1 ms tolerance is therefore much stricter than the variability among the
+parameter sets that the original fit accepted. It remains a defensible lower
+bound, since a neuron's own spike-timing precision under fluctuating input is
+about 1 ms (Mainen & Sejnowski, 1995), but the tolerance a faithful copy needs
+is likely larger. A study in progress derives the tolerances from function,
+bounded below by the neuron's variability with itself and above by its
+distance from other neurons of the same type. It will be reported in a second
+version of the preprint. Until then, read the reported requirement (voltage
+noise up to about 0.7 mV when the noise is slow, and the 5- to 18-fold
+relaxation without this feature) as the conservative end of a range.
+
 ## What this reproduces
 - The reduced model (N = 32 compartments per region, 30 log-parameters) built from the Hay et al. 2011 L5 pyramidal model.
 - Stage A in batches: conditioned per-point protocols, multi-site injection designs, Fisher information under four noise models (white, i.e. iid; OU 1/10/50 ms), the linear specification σ*, intrinsic curvature σ_lin (Bates & Watts), the certified level min(σ*, σ_lin), the physiological-range rule with its fixed point, and the stop rule between batches.
